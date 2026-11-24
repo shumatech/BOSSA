@@ -12,7 +12,11 @@
 MainFrame::MainFrame( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxFrame( parent, id, title, pos, size, style )
 {
 	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
+#ifndef __WXOSX__
+	// Light grey on Windows and Linux, but white on macOS, where the native
+	// window background is used instead
 	this->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_3DLIGHT ) );
+#endif
 	
 	wxBoxSizer* _topBoxSizer;
 	_topBoxSizer = new wxBoxSizer( wxVERTICAL );
@@ -220,7 +224,11 @@ MainFrame::~MainFrame()
 ProgressDialog::ProgressDialog( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxDialog( parent, id, title, pos, size, style )
 {
 	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
+#ifndef __WXOSX__
+	// Light grey on Windows and Linux, but white on macOS, where the native
+	// window background is used instead
 	this->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_3DLIGHT ) );
+#endif
 	
 	wxBoxSizer* _progressBoxSizer;
 	_progressBoxSizer = new wxBoxSizer( wxVERTICAL );
@@ -230,7 +238,7 @@ ProgressDialog::ProgressDialog( wxWindow* parent, wxWindowID id, const wxString&
 	
 	_infoStaticText = new wxStaticText( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
 	_infoStaticText->Wrap( -1 );
-	_progressBoxSizer->Add( _infoStaticText, 0, wxALIGN_CENTER|wxALL|wxEXPAND, 5 );
+	_progressBoxSizer->Add( _infoStaticText, 0, wxALL|wxEXPAND, 5 );		// DC do not use wxALIGN_CENTER with wxEXPAND, it triggers an assertion failure in wxWidgets
 	
 	_statusGauge = new wxGauge( this, wxID_ANY, 100, wxDefaultPosition, wxDefaultSize, wxGA_HORIZONTAL );
 	_statusGauge->SetValue( 0 ); 
@@ -263,7 +271,11 @@ ProgressDialog::~ProgressDialog()
 AboutDialog::AboutDialog( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxDialog( parent, id, title, pos, size, style )
 {
 	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
+#ifndef __WXOSX__
+	// Light grey on Windows and Linux, but white on macOS, where the native
+	// window background is used instead
 	this->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_3DLIGHT ) );
+#endif
 	
 	wxBoxSizer* _topBoxSizer;
 	_topBoxSizer = new wxBoxSizer( wxVERTICAL );
@@ -327,7 +339,11 @@ AboutDialog::~AboutDialog()
 InfoDialog::InfoDialog( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxDialog( parent, id, title, pos, size, style )
 {
 	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
+#ifndef __WXOSX__
+	// Light grey on Windows and Linux, but white on macOS, where the native
+	// window background is used instead
 	this->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_3DLIGHT ) );
+#endif
 	
 	wxBoxSizer* _topBoxSizer;
 	_topBoxSizer = new wxBoxSizer( wxVERTICAL );

@@ -36,6 +36,10 @@
 #include <string>
 #include <algorithm>
 
+#if defined(_WIN32) || defined(_WIN64)
+#define F_OK    0   // test file for existence only when calling access()
+#define access(...)     _access(__VA_ARGS__)
+#endif
 
 using namespace std;
 
@@ -342,6 +346,9 @@ BossaWindow::OnWrite(wxCommandEvent& event)
                 return;
 
             flash->setLockRegions(std::vector<bool>(regions.size(), false));
+            // Unlock now rather than with the other options after the write,
+            // otherwise the write hits the locked pages
+            flash->writeOptions();
         }
     }
     catch(exception& e)
