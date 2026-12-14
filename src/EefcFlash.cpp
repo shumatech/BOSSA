@@ -223,20 +223,25 @@ EefcFlash::getBootFlash()
 void
 EefcFlash::writeOptions()
 {
+    bool pending = false;
+
     if (canBootFlash() && _bootFlash.isDirty() && _bootFlash.get() != getBootFlash())
     {
         waitFSR();
         writeFCR0(_bootFlash.get() ? EEFC_FCMD_SGPB : EEFC_FCMD_CGPB, (canBod() ? 3 : 1));
+        pending = true;
     }
     if (canBor() && _bor.isDirty() && _bor.get() != getBor())
     {
         waitFSR();
         writeFCR0(_bor.get() ? EEFC_FCMD_SGPB : EEFC_FCMD_CGPB, 2);
+        pending = true;
     }
     if (canBod() && _bod.isDirty() && _bod.get() != getBod())
     {
         waitFSR();
         writeFCR0(_bod.get() ? EEFC_FCMD_SGPB : EEFC_FCMD_CGPB, 1);
+        pending = true;
     }
     if (_regions.isDirty())
     {
@@ -264,6 +269,7 @@ EefcFlash::writeOptions()
                     waitFSR();
                     writeFCR0(_regions.get()[region] ? EEFC_FCMD_SLB : EEFC_FCMD_CLB, page);
                 }
+                pending = true;
             }
         }
     }
@@ -271,7 +277,11 @@ EefcFlash::writeOptions()
     {
         waitFSR();
         writeFCR0(EEFC_FCMD_SGPB, 0);
+        return;
     }
+
+    if (pending)
+        waitFSR();
 }
 
 void
